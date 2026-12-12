@@ -58,8 +58,13 @@
       "semester": "26/001/SEM1",
       "sourceDir": "/home/irwtn/Projects/PUSL3133",
       "dleUrl": "https://dle.plymouth.ac.uk/course/view.php?id=88994",
-      "excludeDirs": [],
-      "excludeFiles": ["links.md"],
+      "excludeDirs": ["forensics_work", "coursework/screenshots"],
+      "excludeFiles": [
+        "links.md",
+        "coursework/PUSL3133 Coursework_Group J.pdf",
+        "coursework/PUSL3133_Coursework_Report_Group_J_New.docx",
+        "coursework/PUSL3133_Coursework_Report_Group_J_New.pdf"
+      ],
       "quarantineFiles": [],
       "extractZips": [
         {

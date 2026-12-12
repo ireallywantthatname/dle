@@ -264,10 +264,13 @@ def main():
         all_files = []
         for dirpath, dirnames, filenames in os.walk(src_root):
             rel_dir = Path(dirpath).relative_to(src_root)
-            dirnames[:] = sorted(
-                [d for d in dirnames if not (len(rel_dir.parts) == 0 and d in exclude_dirs)],
-                key=natural_key,
-            )
+            filtered_dirs = []
+            for d in dirnames:
+                rel_sub = (rel_dir / d).as_posix() if len(rel_dir.parts) > 0 else d
+                if d in exclude_dirs or rel_sub in exclude_dirs:
+                    continue
+                filtered_dirs.append(d)
+            dirnames[:] = sorted(filtered_dirs, key=natural_key)
             for fn in sorted(filenames, key=natural_key):
                 full = Path(dirpath) / fn
                 rel = full.relative_to(src_root).as_posix()
